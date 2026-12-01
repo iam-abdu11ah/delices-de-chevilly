@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.DOMAINE-A-COMPLETER.fr/sitemap.xml
+Sitemap: https://iam-abdu11ah.github.io/delices-de-chevilly/sitemap.xml
