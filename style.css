@@ -64,12 +64,14 @@ main{margin-top:calc(-1 * var(--head-h,0px));}
 .site-head .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px;}
 .brand{display:inline-block;text-align:center;font-family:var(--font-display);font-size:36px;line-height:1.1;color:#F6F6F1;text-decoration:none;}
 .brand small{display:block;text-align:center;font-family:var(--font-ui);font-size:11px;letter-spacing:.35em;margin-right:-.22em;text-transform:uppercase;opacity:.72;margin-top:4px;}
-.site-head nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-left:auto;font-family:var(--font-ui);font-size:14px;text-transform:uppercase;letter-spacing:.11em;}
+.site-head nav{display:flex;flex-wrap:wrap;gap:6px 35px;align-items:center;margin-left:auto;font-family:var(--font-ui);font-size:14px;text-transform:uppercase;letter-spacing:.11em;}
 .site-head nav a{color:#F6F6F1;text-decoration:none;padding:5px 0;border-bottom:2px solid transparent;white-space:nowrap;}
 .site-head nav a:hover{border-bottom-color:var(--brass-light);}
 .site-head nav a.on{border-bottom-color:var(--brass-light);}
-/* « Boissons + » : le + doré signale qu'il y a aussi les confiseries. */
-.nav-plus{color:var(--brass-light);font-weight:700;font-size:1.45em;line-height:0;vertical-align:-.08em;}
+
+/* hide nav-plus on desktop, show on mobile (for Boissons & confiseries)
+*/
+.nav-plus{display:none;}
 /* Bouton hors du <nav> : sur mobile il reste à côté du logo, les rayons passent dessous. */
 /* Bouton d'appel de l'en-tête : icône téléphone seule (le libellé est dans aria-label). */
 .btn-call{
@@ -386,11 +388,6 @@ a.pop-card:hover{border-color:var(--green);transform:translateY(-2px);box-shadow
 /* Petits portables / tablettes à l'horizontale : le logo à 36px + tout le menu
    ne tiennent pas sur une ligne entre 851 et ~910px. */
 /* Petits portables (951–1120px) : logo + 6 liens + « Appeler » sur une seule ligne. */
-@media (min-width:951px) and (max-width:1120px){
-  .brand{font-size:30px;}
-  .site-head .wrap{gap:12px 20px;}
-  .site-head nav{gap:6px 16px;font-size:13px;letter-spacing:.08em;}
-}
 @media (max-width:980px){
   .grid,.rayons{grid-template-columns:repeat(3,minmax(0,1fr));}
   .figures .wrap{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -518,6 +515,31 @@ a.pop-card:hover{border-color:var(--green);transform:translateY(-2px);box-shadow
   .hero-card{padding-left:20px;padding-right:20px;}
   .cta .btn{font-size:13px;letter-spacing:.05em;padding:12px 10px;gap:8px;white-space:nowrap;}
 }
+/* ---------- version immersive (ordinateur) ----------
+   En-tête et pied de page sur presque toute la largeur ; illustrations au trait
+   dans les marges (decor.js), derrière le contenu. */
+.decor{position:absolute;top:0;left:0;right:0;height:100%;overflow:hidden;pointer-events:none;z-index:0;}
+.decor img{position:absolute;height:auto;opacity:.55;will-change:transform;}
+body{position:relative;}
+main,.infos,.foot{position:relative;z-index:1;}
+/* En-tête fluide (ordinateur) : marges, espaces et tailles diminuent progressivement
+   de 1285px (réglage complet) à 951px, et l'en-tête reste toujours sur UNE ligne.
+   Chaque valeur = droite passant par (951px → min) et (1285px → max). */
+@media (min-width:951px){
+  .site-head .wrap,.foot .wrap{max-width:none;
+    padding-left:clamp(24px, calc(22.75vw - 192.4px), 100px);
+    padding-right:clamp(24px, calc(22.75vw - 192.4px), 100px);}
+  .site-head .wrap{flex-wrap:nowrap;column-gap:clamp(16px, calc(3.59vw - 18.1px), 28px);}
+  .brand{flex:none;font-size:clamp(30px, calc(1.8vw + 12.9px), 36px);}
+  /* Sous-titre du logo proportionnel au nom : 11px pour un logo de 36px (11/36 = .3056em),
+     l'espacement des lettres (en em) suit donc aussi. */
+  .brand small{font-size:.3056em;}
+  .site-head nav{flex-wrap:nowrap;column-gap:clamp(14px, calc(6.29vw - 45.8px), 35px);
+    font-size:clamp(13px, calc(.3vw + 10.15px), 14px);
+    letter-spacing:clamp(1.04px, calc(.15vw - .39px), 1.54px);}
+  .site-head .btn-call{flex:none;}
+}
+@media (max-width:950px){ .decor{display:none;} }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   *{transition:none!important;animation:none!important;}
