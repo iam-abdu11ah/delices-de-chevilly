@@ -431,7 +431,6 @@ a.pop-card:hover{border-color:var(--green);transform:translateY(-2px);box-shadow
   /* Pendant la saisie dans la recherche, le bouton s'efface (clavier ouvert). */
   body:has(#q:focus) .call-fab{opacity:0;pointer-events:none;}
   /* De la place sous le pied de page pour que le bouton ne cache pas ses liens. */
-  .foot{padding-bottom:84px;}
   .finder{gap:10px;padding-right:12px;}
   #count{font-size:13px;}
   .site-head .wrap{gap:10px;padding-top:12px;padding-bottom:12px;flex-wrap:nowrap;}
