@@ -2,7 +2,11 @@
 
 Static website for *Les Délices de Chevilly*, a boulangerie-pizzeria at 14 rue du Poitou, 94550 Chevilly-Larue.
 
-Plain HTML, CSS and JavaScript — no build step. Open `index.html` in a browser, or check out the deployed site on : https://iam-abdu11ah.github.io/delices-de-chevilly/index.html or 
+Plain HTML, CSS and JavaScript — no build step. Open `index.html` in a browser, 
+
+or check out the deployed site on : https://iam-abdu11ah.github.io/delices-de-chevilly/index.html
+
+or https://delices-de-chevilly.netlify.app/
 
 ## Pages
 
