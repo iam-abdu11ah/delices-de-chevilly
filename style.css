@@ -170,7 +170,16 @@ main{margin-top:calc(-1 * var(--head-h,0px));}
 
 /* ---------- bandeau chiffres ---------- */
 /* ---------- trois engagements (sous la couverture) ---------- */
-.promises{background:var(--paper-2);border-bottom:1px solid var(--line);}
+/* Bande en verre dépoli : les dessins des marges (decor.js) restent visibles, floutés, à travers. */
+.promises{
+  background:linear-gradient(180deg,rgba(234,232,224,.5),rgba(234,232,224,.36));
+  -webkit-backdrop-filter:blur(1.5px) saturate(1.2);backdrop-filter:blur(1.5px) saturate(1.2);
+  border-top:1px solid rgba(255,255,255,.7);border-bottom:1px solid rgba(217,214,203,.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .promises{background:var(--paper-2);}
+}
 .promises .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-top:32px;padding-bottom:32px;}
 .promise{display:flex;gap:14px;align-items:flex-start;}
 .promise-icon{width:26px;height:26px;flex:none;color:var(--brass);margin-top:-2px;}
