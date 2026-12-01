@@ -71,9 +71,11 @@ main{margin-top:calc(-1 * var(--head-h,0px));}
 /* Bouton hors du <nav> : sur mobile il reste à côté du logo, les rayons passent dessous. */
 .btn-call{
   background:var(--brass-light);color:var(--green);padding:10px 20px;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:8px;
   font-family:var(--font-ui);font-size:14px;text-transform:uppercase;letter-spacing:.11em;text-decoration:none;
 }
 .btn-call:hover{background:#F0D9A5;}
+.btn-call .btn-icon{width:16px;height:16px;}
 
 /* ---------- héros : photo pleine largeur, texte sur bloc opaque ----------
    Le texte n'est jamais posé sur l'image : son contraste ne dépend donc
@@ -105,6 +107,7 @@ main{margin-top:calc(-1 * var(--head-h,0px));}
 /* Icône repère devant l'adresse */
 .hero .addr{display:flex;align-items:center;gap:8px;}
 .addr-icon{width:18px;height:18px;flex:none;color:var(--green);}
+.nowrap{white-space:nowrap;}
 /* Statut ouvert / fermé (ouverture.js) : vert, orange (ferme bientôt), rouge. */
 .open-status{display:flex;align-items:center;gap:8px;margin:-12px 0 22px;font-family:var(--font-ui);font-size:15px;letter-spacing:.04em;}
 .open-status[hidden]{display:none;}
@@ -122,10 +125,12 @@ main{margin-top:calc(-1 * var(--head-h,0px));}
   100%{box-shadow:0 0 0 0 rgba(47,158,90,0);}
 }
 .cta{display:flex;flex-wrap:wrap;gap:12px;}
+.btn-icon{width:18px;height:18px;flex:none;}
 
 .btn{
   font-family:var(--font-ui);font-size:15px;letter-spacing:.09em;text-transform:uppercase;
-  text-decoration:none;padding:14px 24px;display:inline-block;border:1.5px solid transparent;
+  text-decoration:none;padding:14px 24px;border:1.5px solid transparent;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
   transition:background-color .25s ease,color .25s ease;
 }
 .btn-light{background:#F6F6F1;color:var(--green);border-color:#F6F6F1;}
@@ -315,7 +320,10 @@ main > .section:last-child{padding-bottom:60px;}
   .hero-panel{margin-top:-80px;}
   .hero-card{padding:30px 26px;}
 }
-@media (max-width:580px){
+@media (max-width:610px){
+  /* Boutons de la couverture : même largeur, pleine largeur de la carte. */
+  .cta{flex-direction:column;gap:10px;}
+  .cta .btn{width:100%;padding:13px 16px;font-size:14px;}
   .legal dl{grid-template-columns:1fr;gap:2px;}
   .legal dd{margin-bottom:10px;}
   .grid,.rayons{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
@@ -342,6 +350,11 @@ main > .section:last-child{padding-bottom:60px;}
   #count{font-size:12px;letter-spacing:.02em;}
   .hero h1{font-size:clamp(28px,6vw,54px);}
   .foot {font-size:10px;}
+}
+/* Téléphones les plus étroits (320px) : boutons de couverture sur une ligne. */
+@media (max-width:350px){
+  .hero-card{padding-left:20px;padding-right:20px;}
+  .cta .btn{font-size:13px;letter-spacing:.05em;padding:12px 10px;gap:8px;white-space:nowrap;}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
