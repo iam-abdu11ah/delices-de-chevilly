@@ -138,6 +138,19 @@ main{margin-top:calc(-1 * var(--head-h,0px));}
 .btn-outline:hover{background:var(--paper-2);}
 
 /* ---------- bandeau chiffres ---------- */
+/* ---------- trois engagements (sous la couverture) ---------- */
+.promises{background:var(--paper-2);border-bottom:1px solid var(--line);}
+.promises .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-top:32px;padding-bottom:32px;}
+.promise{display:flex;gap:14px;align-items:flex-start;}
+.promise-icon{width:26px;height:26px;flex:none;color:var(--brass);margin-top:-2px;}
+.promise p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-soft);}
+.promise .promise-title{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.14em;font-size:12px;line-height:1.3;color:var(--brass);margin:0 0 6px;}
+@media (max-width:760px){
+  .promises .wrap{grid-template-columns:1fr;gap:0;padding-top:6px;padding-bottom:6px;}
+  .promise{padding:16px 0;border-bottom:1px solid var(--line);}
+  .promise:last-child{border-bottom:none;}
+}
+
 .figures{background:var(--green);color:#F6F6F1;}
 .figures .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
 .figures div{padding:26px 24px;border-right:1px solid rgba(246,246,241,.16);}
