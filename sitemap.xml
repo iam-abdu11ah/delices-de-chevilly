@@ -16,7 +16,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.DOMAINE-A-COMPLETER.fr/paninis.html</loc>
+    <loc>https://www.DOMAINE-A-COMPLETER.fr/sandwichs-chauds.html</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.8</priority>
   </url>
@@ -29,5 +29,10 @@
     <loc>https://www.DOMAINE-A-COMPLETER.fr/mentions-legales.html</loc>
     <lastmod>2026-12-01</lastmod>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://www.DOMAINE-A-COMPLETER.fr/boissons.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>

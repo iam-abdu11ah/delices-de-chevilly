@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Les Délices de Chevilly — Boulangerie et pizzeria à Chevilly-Larue</title>
-<meta name="description" content="Boulangerie et pizzeria à Chevilly-Larue (94) : pains et viennoiseries cuits sur place, plus de 40 pizzas, paninis et calzones à emporter. Ouvert 7j/7, 14 rue du Poitou.">
+<meta name="description" content="Boulangerie et pizzeria à Chevilly-Larue (94) : pains et viennoiseries cuits sur place, 32 pizzas (aussi en sandwich chaud) et calzones à emporter. Ouvert 7j/7 de 7h à 21h, 14 rue du Poitou.">
 <!-- Référencement & partage. « DOMAINE-A-COMPLETER » = adresse définitive du site, à remplacer partout. -->
 <link rel="canonical" href="https://www.DOMAINE-A-COMPLETER.fr/">
 <meta name="theme-color" content="#1E4634">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Les Délices de Chevilly">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Les Délices de Chevilly — Boulangerie et pizzeria à Chevilly-Larue">
-<meta property="og:description" content="Boulangerie et pizzeria à Chevilly-Larue (94) : pains et viennoiseries cuits sur place, plus de 40 pizzas, paninis et calzones à emporter. Ouvert 7j/7, 14 rue du Poitou.">
+<meta property="og:description" content="Boulangerie et pizzeria à Chevilly-Larue (94) : pains et viennoiseries cuits sur place, 32 pizzas (aussi en sandwich chaud) et calzones à emporter. Ouvert 7j/7 de 7h à 21h, 14 rue du Poitou.">
 <meta property="og:url" content="https://www.DOMAINE-A-COMPLETER.fr/">
 <meta property="og:image" content="https://www.DOMAINE-A-COMPLETER.fr/img/partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -30,7 +30,7 @@
   "@type": "Bakery",
   "@id": "https://www.DOMAINE-A-COMPLETER.fr/#boulangerie",
   "name": "Les Délices de Chevilly",
-  "description": "Boulangerie et pizzeria à Chevilly-Larue (94) : pains et viennoiseries cuits sur place, plus de 40 pizzas, paninis et calzones à emporter. Ouvert 7j/7, 14 rue du Poitou.",
+  "description": "Boulangerie et pizzeria à Chevilly-Larue (94) : pains et viennoiseries cuits sur place, 32 pizzas (aussi en sandwich chaud) et calzones à emporter. Ouvert 7j/7 de 7h à 21h, 14 rue du Poitou.",
   "url": "https://www.DOMAINE-A-COMPLETER.fr/",
   "image": [
     "https://www.DOMAINE-A-COMPLETER.fr/img/partage.jpg",
@@ -59,22 +59,12 @@
         "Tuesday",
         "Wednesday",
         "Thursday",
-        "Friday"
+        "Friday",
+        "Saturday",
+        "Sunday"
       ],
-      "opens": "06:30",
-      "closes": "20:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Saturday",
       "opens": "07:00",
-      "closes": "20:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Sunday",
-      "opens": "07:00",
-      "closes": "14:00"
+      "closes": "21:00"
     }
   ],
   "servesCuisine": [
@@ -92,6 +82,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -103,14 +94,16 @@
       Les Délices de Chevilly
       <small>Boulangerie · Pizzeria · Snack</small>
     </a>
-    <nav aria-label="Rayons">
+    <nav id="menu" aria-label="Rayons">
       <a href="boulangerie.html">Boulangerie</a>
       <a href="pizzas.html">Pizzas</a>
-      <a href="paninis.html">Paninis</a>
+      <a href="sandwichs-chauds.html">Sandwichs</a>
       <a href="calzones.html">Calzones</a>
+      <a href="boissons.html" aria-label="Boissons et confiseries" title="Boissons &amp; confiseries">Boissons<span class="nav-plus" aria-hidden="true"> +</span></a>
       <a href="index.html#infos">Infos</a>
     </nav>
-    <a class="btn-call" href="tel:+33987062425"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg>Appeler</a>
+    <a class="btn-call" href="tel:+33987062425" aria-label="Appeler la boulangerie : 09 87 06 24 25" title="Appeler : 09 87 06 24 25"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span class="menu-icon" aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -171,7 +164,7 @@
         <img src="img/pain-campagne.jpg" alt="Pains de campagne sur les étagères de la boutique" loading="lazy" width="800" height="600">
         <div class="rayon-body">
           <h3>Boulangerie</h3>
-          <p>Pains, viennoiseries, pâtisseries</p>
+          <p>Pains, viennoiseries, desserts</p>
           <span class="more">Voir le rayon →</span>
         </div>
       </a>
@@ -179,15 +172,15 @@
         <img src="img/pizza-margherita.svg" alt="Illustration d'une pizza" loading="lazy" width="800" height="600">
         <div class="rayon-body">
           <h3>Pizzas</h3>
-          <p>33 recettes, à partir de 6 €</p>
+          <p>Base tomate ou crème, dès 7 €</p>
           <span class="more">Voir le rayon →</span>
         </div>
       </a>
-      <a class="rayon" href="paninis.html">
-        <img src="img/panini-kebab.svg" alt="Illustration d'un panini" loading="lazy" width="800" height="600">
+      <a class="rayon" href="sandwichs-chauds.html">
+        <img src="img/sandwich-kebab.svg" alt="Illustration d'un sandwich chaud" loading="lazy" width="800" height="600">
         <div class="rayon-body">
-          <h3>Paninis</h3>
-          <p>9 recettes à 5 €, canette 1 €</p>
+          <h3>Sandwichs chauds</h3>
+          <p>En demi-baguette, dès 6 €</p>
           <span class="more">Voir le rayon →</span>
         </div>
       </a>
@@ -195,7 +188,15 @@
         <img src="img/calzone-thon.svg" alt="Illustration d'un calzone" loading="lazy" width="800" height="600">
         <div class="rayon-body">
           <h3>Calzones</h3>
-          <p>7 recettes, à partir de 6 €</p>
+          <p>Base tomate ou crème, dès 7 €</p>
+          <span class="more">Voir le rayon →</span>
+        </div>
+      </a>
+      <a class="rayon" href="boissons.html">
+        <img src="img/rayon-boissons.svg" alt="Illustration de boissons et de confiseries" loading="lazy" width="800" height="600">
+        <div class="rayon-body">
+          <h3>Boissons &amp; confiseries</h3>
+          <p>Boissons fraîches, confiseries, snacks, dès 0,20 €</p>
           <span class="more">Voir le rayon →</span>
         </div>
       </a>
@@ -205,47 +206,83 @@
 <section class="wrap section">
   <div class="section-head">
     <h2>Les plus populaires</h2>
-    <a class="more" href="pizzas.html">Voir les 33 pizzas →</a>
+    <div class="scroll-btns">
+      <button class="scroll-btn" type="button" data-dir="-1" aria-controls="populaires" aria-label="Produits précédents"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="scroll-btn" type="button" data-dir="1" aria-controls="populaires" aria-label="Produits suivants"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
   </div>
-  <div class="grid">
-      <article class="product">
-        <img src="img/pizza-creme-tartiflette.svg" alt="Illustration de la pizza Tartiflette" loading="lazy" width="800" height="600">
+  <!-- Bande qui défile horizontalement (glisser au doigt, flèches sur ordinateur : carrousel.js) -->
+  <div class="pop-scroll" id="populaires" tabindex="0" aria-label="Les plus populaires, faire défiler horizontalement">
+      <a class="product pop-card" href="boulangerie.html#pains">
+        <img src="img/pain-baguette.jpg" alt="Photo : pain Baguette tradition" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Tartiflette</h3>
-          <p class="ingr">Mozzarella, lardons, reblochon, oignons</p>
-          
-          <p class="price">6,00 €</p>
+          <p class="kind">Pain</p>
+          <h3>Baguette tradition</h3>
+          <p class="ingr">Farine de tradition française, levain, cuite sur place</p>
+          <p class="price">1,30 €</p>
         </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-creme-chevre-miel.svg" alt="Illustration de la pizza Chèvre Miel" loading="lazy" width="800" height="600">
+      </a>
+      <a class="product pop-card" href="boulangerie.html#viennoiseries">
+        <img src="img/viennoiserie-croissant.svg" alt="Illustration : viennoiserie Croissant" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Chèvre Miel</h3>
-          <p class="ingr">Mozzarella, chèvre, olives, miel</p>
-          
-          <p class="price">6,00 €</p>
+          <p class="kind">Viennoiserie</p>
+          <h3>Croissant</h3>
+          <p class="price">1,20 €</p>
         </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-creme-saumon.svg" alt="Illustration de la pizza Saumon" loading="lazy" width="800" height="600">
+      </a>
+      <a class="product pop-card" href="boulangerie.html#viennoiseries">
+        <img src="img/viennoiserie-pain-au-chocolat.svg" alt="Illustration : viennoiserie Pain au chocolat" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Saumon</h3>
-          <p class="ingr">Mozzarella, saumon</p>
-          
-          <p class="price">7,50 €</p>
+          <p class="kind">Viennoiserie</p>
+          <h3>Pain au chocolat</h3>
+          <p class="price">1,30 €</p>
         </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-cannibale.svg" alt="Illustration de la pizza Cannibale" loading="lazy" width="800" height="600">
+      </a>
+      <a class="product pop-card" href="boulangerie.html#desserts">
+        <img src="img/dessert-flan.svg" alt="Illustration : dessert Flan" loading="lazy" width="800" height="600">
         <div class="product-body">
+          <p class="kind">Dessert</p>
+          <h3>Flan</h3>
+          <p class="price">2,50 €</p>
+        </div>
+      </a>
+      <a class="product pop-card" href="pizzas.html#incontournables">
+        <img src="img/pizza-reine.svg" alt="Illustration : pizza Reine" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <p class="kind">Pizza</p>
+          <h3>Reine</h3>
+          <p class="ingr">Mozzarella, jambon de dinde, champignons</p>
+          <p class="price">7,00 €</p>
+        </div>
+      </a>
+      <a class="product pop-card" href="pizzas.html#pizzas-gourmandes">
+        <img src="img/pizza-cannibale.svg" alt="Illustration : pizza Cannibale" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <p class="kind">Pizza</p>
           <h3>Cannibale</h3>
           <p class="ingr">Mozzarella, viande hachée, escalope de poulet marinée, lardons</p>
-          
-          <p class="price">7,00 €</p>
+          <p class="price">8,00 €</p>
         </div>
-      </article>
+      </a>
+      <a class="product pop-card" href="sandwichs-chauds.html#creme-fraiche">
+        <img src="img/sandwich-kebab.svg" alt="Illustration : sandwich chaud Kebab" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <p class="kind">Sandwich chaud</p>
+          <h3>Kebab</h3>
+          <p class="ingr">Mozzarella, kebab, oignons, sauce algérienne</p>
+          <p class="price">7,00 €</p>
+        </div>
+      </a>
+      <a class="product pop-card" href="calzones.html#liste">
+        <img src="img/calzone-thon.svg" alt="Illustration : calzone Thon" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <p class="kind">Calzone</p>
+          <h3>Thon</h3>
+          <p class="ingr">Mozzarella, thon</p>
+          <p class="price">7,00 €</p>
+        </div>
+      </a>
   </div>
-  <p class="cat-note">En panini : 1 € de moins. Avec une canette : 1 € de plus.</p>
 </section>
 
 </main>
@@ -256,16 +293,13 @@
       <h2>Venir nous voir</h2>
       <h3>Horaires</h3>
       <ul class="hours">
-        <li><span>Lundi – Vendredi</span><b>6h30 – 20h30</b></li>
-        <li><span>Samedi</span><b>7h00 – 20h30</b></li>
-        <li><span>Dimanche</span><b>7h00 – 14h00</b></li>
+        <li><span>Tous les jours</span><b>7h00 – 21h00</b></li>
       </ul>
 
       <h3>Contact</h3>
-      <!-- E-MAIL À COMPLÉTER : remplacer EMAIL-A-COMPLETER et le texte jaune par la vraie adresse -->
       <p class="contact-links">
         <a href="tel:+33987062425">09 87 06 24 25</a>
-        <a href="mailto:abc@def.com"><span class="todo">abc@def.com</span></a>
+        <a href="mailto:polotiger70@gmail.com">polotiger70@gmail.com</a>
       </p>
 
       <h3>Paiement</h3>
@@ -282,6 +316,8 @@
   </div>
 </section>
 
+<!-- Bouton d'appel flottant (téléphones uniquement, voir style.css / header.js) -->
+<a class="call-fab" href="tel:+33987062425" aria-label="Appeler la boulangerie : 09 87 06 24 25"><svg class="fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></a>
 <footer class="foot">
   <div class="wrap">
     <span>© 2026 Les Délices de Chevilly · Développé par <a href="https://www.linkedin.com/in/abdullah-srbn/" target="_blank" rel="noopener noreferrer">Abdullah</a></span>
@@ -289,6 +325,8 @@
   </div>
 </footer>
 <script src="header.js" defer></script>
+<script src="menu.js" defer></script>
 <script src="ouverture.js" defer></script>
+<script src="carrousel.js" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pizzas à emporter à Chevilly-Larue — Les Délices de Chevilly</title>
-<meta name="description" content="33 pizzas à emporter dès 6 €, base sauce tomate ou crème fraîche, préparées à la commande à Chevilly-Larue (94). Commandez au 09 87 06 24 25.">
+<meta name="description" content="32 pizzas à emporter dès 7 €, base sauce tomate ou crème fraîche, préparées à la commande à Chevilly-Larue (94). Commandez au 09 87 06 24 25.">
 <!-- Référencement & partage. « DOMAINE-A-COMPLETER » = adresse définitive du site, à remplacer partout. -->
 <link rel="canonical" href="https://www.DOMAINE-A-COMPLETER.fr/pizzas.html">
 <meta name="theme-color" content="#1E4634">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Les Délices de Chevilly">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Pizzas à emporter à Chevilly-Larue — Les Délices de Chevilly">
-<meta property="og:description" content="33 pizzas à emporter dès 6 €, base sauce tomate ou crème fraîche, préparées à la commande à Chevilly-Larue (94). Commandez au 09 87 06 24 25.">
+<meta property="og:description" content="32 pizzas à emporter dès 7 €, base sauce tomate ou crème fraîche, préparées à la commande à Chevilly-Larue (94). Commandez au 09 87 06 24 25.">
 <meta property="og:url" content="https://www.DOMAINE-A-COMPLETER.fr/pizzas.html">
 <meta property="og:image" content="https://www.DOMAINE-A-COMPLETER.fr/img/partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -37,14 +38,16 @@
       Les Délices de Chevilly
       <small>Boulangerie · Pizzeria · Snack</small>
     </a>
-    <nav aria-label="Rayons">
+    <nav id="menu" aria-label="Rayons">
       <a href="boulangerie.html">Boulangerie</a>
       <a href="pizzas.html" class="on">Pizzas</a>
-      <a href="paninis.html">Paninis</a>
+      <a href="sandwichs-chauds.html">Sandwichs</a>
       <a href="calzones.html">Calzones</a>
+      <a href="boissons.html" aria-label="Boissons et confiseries" title="Boissons &amp; confiseries">Boissons<span class="nav-plus" aria-hidden="true"> +</span></a>
       <a href="index.html#infos">Infos</a>
     </nav>
-    <a class="btn-call" href="tel:+33987062425"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg>Appeler</a>
+    <a class="btn-call" href="tel:+33987062425" aria-label="Appeler la boulangerie : 09 87 06 24 25" title="Appeler : 09 87 06 24 25"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span class="menu-icon" aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -54,45 +57,33 @@
   <div class="wrap">
     <a class="back" href="index.html">← Accueil</a>
     <h1>Pizzas</h1>
-    <p>33 recettes, base sauce tomate ou crème fraîche.</p>
+    <p>Base sauce tomate ou crème fraîche · dès 7 €</p>
   </div>
 </section>
 
 <section class="wrap section">
   
-  <p class="cat-note">En panini : 1 € de moins. Avec une canette : 1 € de plus.</p>
+  <!-- Même encadré sur Pizzas et Sandwichs chauds : même recette, même prix. -->
+  <div class="info-box">
+    <p><strong>Pizza ou sandwich chaud : même recette, même prix.</strong>
+      Chacune de nos pizzas existe aussi en sandwich chaud, garnie dans une demi-baguette.</p>
+    <a class="btn btn-outline" href="sandwichs-chauds.html">Voir les sandwichs chauds<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <p class="cat-note">Suppléments : légumes ou œuf 0,50 € · viande, Boursin ou cheddar 1 €.</p>
   <div class="finder">
     <label for="q">Chercher un produit ou un ingrédient</label>
     <input id="q" type="search" placeholder="ex. chèvre, thon…" autocomplete="off">
-    <p id="count">33 produits</p>
+    <p id="count" aria-live="polite"></p>
   </div>
-    <h3 class="sub-head">Base sauce tomate</h3>
+    <h3 class="sub-head" id="incontournables">Nos incontournables · base sauce tomate</h3>
     <div class="grid">
       <article class="product">
         <img src="img/pizza-margherita.svg" alt="Illustration de la pizza Margherita" loading="lazy" width="800" height="600">
         <div class="product-body">
           <h3>Margherita</h3>
           <p class="ingr">Mozzarella, olives</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-vegetarienne.svg" alt="Illustration de la pizza Végétarienne" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Végétarienne</h3>
-          <p class="ingr">Mozzarella, champignons, poivrons, olives, tomate fraîche</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-orientale.svg" alt="Illustration de la pizza Orientale" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Orientale</h3>
-          <p class="ingr">Mozzarella, merguez, poivrons, olives, œuf</p>
-          
-          <p class="price">6,00 €</p>
+
+          <p class="price">7,00 €</p>
         </div>
       </article>
       <article class="product">
@@ -100,8 +91,8 @@
         <div class="product-body">
           <h3>Reine</h3>
           <p class="ingr">Mozzarella, jambon de dinde, champignons</p>
-          
-          <p class="price">6,00 €</p>
+
+          <p class="price">7,00 €</p>
         </div>
       </article>
       <article class="product">
@@ -109,26 +100,18 @@
         <div class="product-body">
           <h3>Regina</h3>
           <p class="ingr">Mozzarella, chorizo, champignons, olives</p>
-          
-          <p class="price">6,00 €</p>
+
+          <p class="price">7,00 €</p>
         </div>
       </article>
       <article class="product">
-        <img src="img/pizza-pecheur.svg" alt="Illustration de la pizza Pêcheur" loading="lazy" width="800" height="600">
+        <!-- IMAGE-PROVISOIRE : illustration à créer pour cette recette -->
+        <img src="img/pizza-salami.svg" alt="Illustration de la pizza Pepperoni" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Pêcheur</h3>
-          <p class="ingr">Mozzarella, thon, olives, œuf</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-quatre-saisons.svg" alt="Illustration de la pizza Quatre Saisons" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Quatre Saisons</h3>
-          <p class="ingr">Mozzarella, jambon de dinde, olives, champignons</p>
-          
-          <p class="price">6,00 €</p>
+          <h3>Pepperoni</h3>
+          <p class="ingr">Mozzarella, pepperoni</p>
+
+          <p class="price">7,00 €</p>
         </div>
       </article>
       <article class="product">
@@ -136,98 +119,35 @@
         <div class="product-body">
           <h3>Quatre Fromages</h3>
           <p class="ingr">Mozzarella, chèvre, reblochon, bleu</p>
-          
-          <p class="price">6,00 €</p>
+
+          <p class="price">7,00 €</p>
         </div>
       </article>
       <article class="product">
-        <img src="img/pizza-bresilienne.svg" alt="Illustration de la pizza Brésilienne" loading="lazy" width="800" height="600">
+        <img src="img/pizza-orientale.svg" alt="Illustration de la pizza Orientale" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Brésilienne</h3>
-          <p class="ingr">Mozzarella, viande hachée, merguez, poivrons, olives</p>
-          
-          <p class="price">6,00 €</p>
+          <h3>Orientale</h3>
+          <p class="ingr">Mozzarella, merguez, poivrons, olives, œuf</p>
+
+          <p class="price">7,00 €</p>
         </div>
       </article>
       <article class="product">
-        <img src="img/pizza-campione.svg" alt="Illustration de la pizza Campione" loading="lazy" width="800" height="600">
+        <img src="img/pizza-vegetarienne.svg" alt="Illustration de la pizza Végétarienne" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Campione</h3>
-          <p class="ingr">Mozzarella, viande hachée, champignons, œuf</p>
-          
-          <p class="price">6,00 €</p>
+          <h3>Végétarienne</h3>
+          <p class="ingr">Mozzarella, champignons, poivrons, olives, tomate fraîche</p>
+
+          <p class="price">7,00 €</p>
         </div>
       </article>
       <article class="product">
-        <img src="img/pizza-mexicaine.svg" alt="Illustration de la pizza Mexicaine" loading="lazy" width="800" height="600">
+        <img src="img/pizza-pecheur.svg" alt="Illustration de la pizza La Pêcheur" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Mexicaine</h3>
-          <p class="ingr">Mozzarella, chorizo, merguez, poivrons, olives</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-buffalo.svg" alt="Illustration de la pizza Buffalo" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Buffalo</h3>
-          <p class="ingr">Mozzarella, viande hachée, poivrons, oignons, sauce barbecue</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-hot-pepper.svg" alt="Illustration de la pizza Hot Pepper" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Hot Pepper</h3>
-          <p class="ingr">Mozzarella, escalope de poulet marinée, jambon de dinde, piment</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-americaine.svg" alt="Illustration de la pizza Américaine" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Américaine</h3>
-          <p class="ingr">Mozzarella, viande hachée, merguez, poivrons, olives, sauce algérienne</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-miel.svg" alt="Illustration de la pizza Miel" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Miel</h3>
-          <p class="ingr">Mozzarella, merguez, jambon de dinde, miel</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-fermiere.svg" alt="Illustration de la pizza Fermière" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Fermière</h3>
-          <p class="ingr">Mozzarella, tranches de poulet fumé, pomme de terre, oignons</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-delice.svg" alt="Illustration de la pizza Délice" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Délice</h3>
-          <p class="ingr">Mozzarella, lardons, tranches de poulet fumé, thon</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-savoyarde.svg" alt="Illustration de la pizza Savoyarde" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Savoyarde</h3>
-          <p class="ingr">Mozzarella, lardons, pomme de terre, reblochon, œuf</p>
-          
-          <p class="price">6,00 €</p>
+          <h3>La Pêcheur</h3>
+          <p class="ingr">Mozzarella, thon, olives, œuf</p>
+
+          <p class="price">7,00 €</p>
         </div>
       </article>
       <article class="product">
@@ -235,8 +155,56 @@
         <div class="product-body">
           <h3>Salami</h3>
           <p class="ingr">Mozzarella, salami</p>
-          
-          <p class="price">6,00 €</p>
+
+          <p class="price">7,00 €</p>
+        </div>
+      </article>
+    </div>
+    <h3 class="sub-head" id="pizzas-gourmandes">Nos pizzas gourmandes · base sauce tomate</h3>
+    <div class="grid">
+      <article class="product">
+        <img src="img/pizza-campione.svg" alt="Illustration de la pizza Campione" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Campione</h3>
+          <p class="ingr">Mozzarella, viande hachée, champignons, œuf</p>
+
+          <p class="price">7,00 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/pizza-mexicaine.svg" alt="Illustration de la pizza Mexicaine" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Mexicaine</h3>
+          <p class="ingr">Mozzarella, chorizo, merguez, poivrons, olives</p>
+
+          <p class="price">7,00 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/pizza-buffalo.svg" alt="Illustration de la pizza Buffalo Barbecue" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Buffalo Barbecue</h3>
+          <p class="ingr">Mozzarella, viande hachée, poivrons, oignons, sauce barbecue</p>
+
+          <p class="price">7,00 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/pizza-americaine.svg" alt="Illustration de la pizza Américaine" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Américaine</h3>
+          <p class="ingr">Mozzarella, viande hachée, merguez, poivrons, olives, sauce algérienne</p>
+
+          <p class="price">7,00 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/pizza-hot-pepper.svg" alt="Illustration de la pizza Hot Pepper" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Hot Pepper</h3>
+          <p class="ingr">Mozzarella, escalope de poulet marinée, jambon de dinde</p>
+
+          <p class="price">7,00 €</p>
         </div>
       </article>
       <article class="product">
@@ -244,29 +212,29 @@
         <div class="product-body">
           <h3>Cannibale</h3>
           <p class="ingr">Mozzarella, viande hachée, escalope de poulet marinée, lardons</p>
-          
-          <p class="price">7,00 €</p>
+
+          <p class="price">8,00 €</p>
         </div>
       </article>
-    </div>
-    <h3 class="sub-head">Base crème fraîche</h3>
-    <div class="grid">
       <article class="product">
-        <img src="img/pizza-creme-saumon.svg" alt="Illustration de la pizza Saumon" loading="lazy" width="800" height="600">
+        <img src="img/pizza-delice.svg" alt="Illustration de la pizza La Délice" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Saumon</h3>
-          <p class="ingr">Mozzarella, saumon</p>
-          
+          <h3>La Délice</h3>
+          <p class="ingr">Mozzarella, lardons, tranches de poulet fumé, thon</p>
+
           <p class="price">7,50 €</p>
         </div>
       </article>
+    </div>
+    <h3 class="sub-head" id="creme-fraiche">À la crème fraîche</h3>
+    <div class="grid">
       <article class="product">
         <img src="img/pizza-creme-tartiflette.svg" alt="Illustration de la pizza Tartiflette" loading="lazy" width="800" height="600">
         <div class="product-body">
           <h3>Tartiflette</h3>
           <p class="ingr">Mozzarella, lardons, reblochon, oignons</p>
-          
-          <p class="price">6,00 €</p>
+
+          <p class="price">7,00 €</p>
         </div>
       </article>
       <article class="product">
@@ -274,8 +242,8 @@
         <div class="product-body">
           <h3>Paysanne</h3>
           <p class="ingr">Mozzarella, jambon de dinde, pomme de terre, oignons</p>
-          
-          <p class="price">6,00 €</p>
+
+          <p class="price">7,00 €</p>
         </div>
       </article>
       <article class="product">
@@ -283,35 +251,27 @@
         <div class="product-body">
           <h3>Chicken</h3>
           <p class="ingr">Mozzarella, tranches de poulet fumé, pomme de terre</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-creme-chevre-miel.svg" alt="Illustration de la pizza Chèvre Miel" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Chèvre Miel</h3>
-          <p class="ingr">Mozzarella, chèvre, olives, miel</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-creme-milano.svg" alt="Illustration de la pizza Milano" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Milano</h3>
-          <p class="ingr">Mozzarella, lardons, pomme de terre, œuf</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-creme-boursin.svg" alt="Illustration de la pizza Boursin" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Boursin</h3>
-          <p class="ingr">Mozzarella, escalope de poulet marinée, champignons, Boursin</p>
-          
+
           <p class="price">7,00 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/pizza-creme-chevre-miel.svg" alt="Illustration de la pizza Chèvre &amp; Miel" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Chèvre &amp; Miel</h3>
+          <p class="ingr">Mozzarella, chèvre, miel</p>
+
+          <p class="price">7,00 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <!-- IMAGE-PROVISOIRE : illustration à créer pour cette recette -->
+        <img src="img/pizza-creme-tartiflette.svg" alt="Illustration de la pizza Raclette" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Raclette</h3>
+          <p class="ingr">Mozzarella, fromage à raclette, pomme de terre, lardons</p>
+
+          <p class="price">7,50 €</p>
         </div>
       </article>
       <article class="product">
@@ -319,17 +279,36 @@
         <div class="product-body">
           <h3>Française</h3>
           <p class="ingr">Mozzarella, jambon de dinde, lardons, champignons</p>
-          
-          <p class="price">6,00 €</p>
+
+          <p class="price">7,00 €</p>
         </div>
       </article>
       <article class="product">
-        <img src="img/pizza-creme-tikkka.svg" alt="Illustration de la pizza Tikkka" loading="lazy" width="800" height="600">
+        <img src="img/pizza-creme-milano.svg" alt="Illustration de la pizza Milano" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Tikkka</h3>
-          <p class="ingr">Mozzarella, escalope de poulet marinée, pomme de terre, poivrons</p>
-          
-          <p class="price">6,00 €</p>
+          <h3>Milano</h3>
+          <p class="ingr">Mozzarella, lardons, pomme de terre, œuf</p>
+
+          <p class="price">7,00 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <!-- IMAGE-PROVISOIRE : illustration à créer pour cette recette -->
+        <img src="img/pizza-creme-cheddar.svg" alt="Illustration de la pizza Burger" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Burger</h3>
+          <p class="ingr">Mozzarella, viande hachée, cheddar, oignons, sauce burger</p>
+
+          <p class="price">7,50 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/pizza-creme-boursin.svg" alt="Illustration de la pizza Boursin" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Boursin</h3>
+          <p class="ingr">Mozzarella, escalope de poulet marinée, champignons, Boursin</p>
+
+          <p class="price">7,50 €</p>
         </div>
       </article>
       <article class="product">
@@ -337,17 +316,8 @@
         <div class="product-body">
           <h3>Pimento</h3>
           <p class="ingr">Mozzarella, escalope de poulet marinée, chorizo, sauce chili thaï</p>
-          
-          <p class="price">6,00 €</p>
-        </div>
-      </article>
-      <article class="product">
-        <img src="img/pizza-creme-tandoori.svg" alt="Illustration de la pizza Tandoori" loading="lazy" width="800" height="600">
-        <div class="product-body">
-          <h3>Tandoori</h3>
-          <p class="ingr">Mozzarella, poulet tandoori, olives, poivrons</p>
-          
-          <p class="price">6,00 €</p>
+
+          <p class="price">7,50 €</p>
         </div>
       </article>
       <article class="product">
@@ -355,8 +325,26 @@
         <div class="product-body">
           <h3>Cheddar</h3>
           <p class="ingr">Mozzarella, viande hachée, cheddar</p>
-          
-          <p class="price">6,00 €</p>
+
+          <p class="price">7,00 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/pizza-creme-tikkka.svg" alt="Illustration de la pizza Poulet Tikka" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Poulet Tikka</h3>
+          <p class="ingr">Mozzarella, escalope de poulet marinée, pomme de terre, poivrons</p>
+
+          <p class="price">7,50 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/pizza-creme-tandoori.svg" alt="Illustration de la pizza Poulet Tandoori" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Poulet Tandoori</h3>
+          <p class="ingr">Mozzarella, escalope de poulet marinée, olives, poivrons</p>
+
+          <p class="price">7,50 €</p>
         </div>
       </article>
       <article class="product">
@@ -364,8 +352,27 @@
         <div class="product-body">
           <h3>Kebab</h3>
           <p class="ingr">Mozzarella, kebab, oignons, sauce algérienne</p>
-          
-          <p class="price">6,00 €</p>
+
+          <p class="price">7,00 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <!-- IMAGE-PROVISOIRE : illustration à créer pour cette recette -->
+        <img src="img/pizza-creme-paysanne.svg" alt="Illustration de la pizza Country" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Country</h3>
+          <p class="ingr">Mozzarella, viande hachée, pomme de terre, olives</p>
+
+          <p class="price">7,50 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/pizza-creme-saumon.svg" alt="Illustration de la pizza Saumon" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Saumon</h3>
+          <p class="ingr">Mozzarella, saumon</p>
+
+          <p class="price">8,00 €</p>
         </div>
       </article>
     </div>
@@ -376,6 +383,8 @@
 </main>
 <script src="filtre.js" defer></script>
 
+<!-- Bouton d'appel flottant (téléphones uniquement, voir style.css / header.js) -->
+<a class="call-fab" href="tel:+33987062425" aria-label="Appeler la boulangerie : 09 87 06 24 25"><svg class="fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></a>
 <footer class="foot">
   <div class="wrap">
     <span>© 2026 Les Délices de Chevilly · Développé par <a href="LINKEDIN-A-COMPLETER" target="_blank" rel="noopener noreferrer">Abdullah</a></span>
@@ -383,5 +392,6 @@
   </div>
 </footer>
 <script src="header.js" defer></script>
+<script src="menu.js" defer></script>
 </body>
 </html>

@@ -5,8 +5,8 @@
   var empty = document.getElementById('empty');
   if (!input || !count || !empty) return;
 
-  var products = Array.prototype.slice.call(document.querySelectorAll('.product'));
-  var grids = Array.prototype.slice.call(document.querySelectorAll('.grid'));
+  var products = Array.prototype.slice.call(document.querySelectorAll('.product, .menu-item'));
+  var grids = Array.prototype.slice.call(document.querySelectorAll('.grid, .menu-list'));
   var total = products.length;
 
   function normalize(s) {
@@ -18,7 +18,7 @@
   });
 
   function label(n) {
-    if (n === total) return total + ' produits';
+    if (n === total) return '';   // pas de compteur sans recherche
     return n + ' produit' + (n > 1 ? 's' : '') + ' sur ' + total;
   }
 
@@ -33,12 +33,17 @@
     });
 
     grids.forEach(function (grid) {
-      var visible = grid.querySelectorAll('.product:not(.is-hidden)').length;
+      var visible = grid.querySelectorAll('.product:not(.is-hidden), .menu-item:not(.is-hidden)').length;
       grid.classList.toggle('is-hidden', visible === 0);
       var head = grid.previousElementSibling;
       if (head && head.classList.contains('sub-head')) {
         head.classList.toggle('is-hidden', visible === 0);
       }
+    });
+
+    // Page Boissons : masquer une colonne entière (Boissons / Confiseries) si elle est vide.
+    Array.prototype.forEach.call(document.querySelectorAll('.menu-col'), function (col) {
+      col.classList.toggle('is-hidden', !col.querySelector('.menu-item:not(.is-hidden)'));
     });
 
     empty.style.display = shown === 0 ? 'block' : 'none';

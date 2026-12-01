@@ -68,14 +68,37 @@ main{margin-top:calc(-1 * var(--head-h,0px));}
 .site-head nav a{color:#F6F6F1;text-decoration:none;padding:5px 0;border-bottom:2px solid transparent;white-space:nowrap;}
 .site-head nav a:hover{border-bottom-color:var(--brass-light);}
 .site-head nav a.on{border-bottom-color:var(--brass-light);}
+/* « Boissons + » : le + doré signale qu'il y a aussi les confiseries. */
+.nav-plus{color:var(--brass-light);font-weight:700;font-size:1.45em;line-height:0;vertical-align:-.08em;}
 /* Bouton hors du <nav> : sur mobile il reste à côté du logo, les rayons passent dessous. */
+/* Bouton d'appel de l'en-tête : icône téléphone seule (le libellé est dans aria-label). */
 .btn-call{
-  background:var(--brass-light);color:var(--green);padding:10px 20px;white-space:nowrap;
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--font-ui);font-size:14px;text-transform:uppercase;letter-spacing:.11em;text-decoration:none;
+  background:var(--brass-light);color:var(--green);flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:50%;text-decoration:none;
+  transition:background-color .2s ease,transform .2s ease;
 }
-.btn-call:hover{background:#F0D9A5;}
-.btn-call .btn-icon{width:16px;height:16px;}
+.btn-call:hover{background:#F0D9A5;transform:scale(1.05);}
+.btn-call .btn-icon{width:19px;height:19px;}
+/* Bouton du menu déroulant (téléphone & tablette) : ☰ qui devient ✕ */
+.menu-toggle{
+  display:none;flex:none;width:44px;height:44px;padding:0;cursor:pointer;align-items:center;justify-content:center;
+  background:transparent;border:1.5px solid rgba(246,246,241,.5);border-radius:50%;color:#F6F6F1;
+  transition:background-color .2s ease;
+}
+.menu-toggle:hover{background:rgba(246,246,241,.1);}
+.menu-icon,.menu-icon::before,.menu-icon::after{display:block;width:18px;height:2px;border-radius:1px;background:currentColor;transition:transform .2s ease,background-color .2s ease;}
+.menu-icon{position:relative;}
+.menu-icon::before,.menu-icon::after{content:"";position:absolute;left:0;}
+.menu-icon::before{top:-6px;}
+.menu-icon::after{top:6px;}
+.open .menu-icon{background:transparent;}
+.open .menu-icon::before{transform:translateY(6px) rotate(45deg);}
+.open .menu-icon::after{transform:translateY(-6px) rotate(-45deg);}
+/* ---------- bouton d'appel flottant (téléphones) ----------
+   Masqué sur ordinateur. Sur l'accueil, header.js le cache tant que le bouton
+   « Appeler pour commander » de la couverture est visible (.fab-hide). */
+.call-fab{display:none;}
 
 /* ---------- héros : photo pleine largeur, texte sur bloc opaque ----------
    Le texte n'est jamais posé sur l'image : son contraste ne dépend donc
@@ -125,6 +148,7 @@ main{margin-top:calc(-1 * var(--head-h,0px));}
   100%{box-shadow:0 0 0 0 rgba(47,158,90,0);}
 }
 .cta{display:flex;flex-wrap:wrap;gap:12px;}
+.info-box .btn{flex:none;}
 .btn-icon{width:18px;height:18px;flex:none;}
 
 .btn{
@@ -173,13 +197,48 @@ main > .section:last-child{padding-bottom:60px;}
 .more{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;color:var(--brass);text-decoration:none;}
 .sub-head{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.15em;font-size:13px;color:var(--brass);margin:30px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line);}
 .cat-note{font-size:14.5px;color:var(--ink-soft);margin:16px 0 0;}
+/* Arrivée depuis « Les plus populaires » (lien vers #sous-catégorie) : le titre s'arrête
+   sous la barre de recherche collante, pas derrière. */
+.sub-head,#liste{scroll-margin-top:86px;}
+.cat-note a{color:var(--green);text-underline-offset:3px;}
+/* ---------- page Boissons & confiseries : liste photo · nom · prix ---------- */
+.menu-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;align-items:start;}
+.menu-col-title{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:34px 0 0;color:var(--green);}
+.menu-list{list-style:none;margin:10px 0 0;padding:0;}
+.menu-item{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);}
+.menu-item:last-child{border-bottom:none;}
+.menu-photo{width:56px;height:56px;flex:none;object-fit:cover;border-radius:6px;background:var(--paper-2);border:1px solid var(--line);}
+.menu-text{flex:1;min-width:0;display:flex;flex-direction:column;}
+.menu-name{font-family:var(--font-ui);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:15px;line-height:1.25;}
+.menu-detail{font-size:13.5px;color:var(--ink-soft);margin-top:2px;}
+.menu-price{font-family:var(--font-ui);font-weight:700;font-size:17px;color:var(--brass);font-variant-numeric:tabular-nums;white-space:nowrap;}
+@media (max-width:760px){
+  .menu-cols{grid-template-columns:1fr;}
+  .menu-photo{width:52px;height:52px;}
+  .menu-name{font-size:14px;}
+  .menu-detail{font-size:13px;}
+  .menu-price{font-size:16px;}
+}
+
+/* Encadré « Pizza ou sandwich chaud : même recette, même prix » (pages Pizzas et Sandwichs chauds) */
+.info-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;
+  padding:22px 24px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);}
+.info-box p{margin:0; font-size:16px;line-height:1.55;color:var(--ink-soft);}
+.info-box strong{display:block;margin-bottom:4px;font-family:var(--font-display);font-weight:400;font-size:24px;line-height:1.15;color:var(--green);}
+@media (max-width:610px){
+  .info-box{padding:18px;}
+  .info-box strong{font-size:20px;}
+  .info-box p{font-size:15px;}
+  .info-box .btn{width:100%;font-size:14px;padding:12px 16px;}
+}
 .warn{
   font-size:14.5px;color:var(--ink);background:var(--paper-2);
   border-left:3px solid var(--brass);padding:14px 18px;margin:0 0 18px;
 }
 
 /* ---------- rayons ---------- */
-.rayons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px;}
+.rayons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin-top:22px;}
+/* 5 rayons : sur 2 colonnes (téléphone), le dernier prend toute la largeur. */
 .rayon{
   background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);
   display:flex;flex-direction:column;overflow:hidden;
@@ -202,6 +261,37 @@ main > .section:last-child{padding-bottom:60px;}
    le texte et repousse le prix vers le bas de la plus haute carte du rang. */
 .product-body{padding:14px 15px 16px;}
 .product h3{font-family:var(--font-ui);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:15px;margin:0;line-height:1.25;}
+/* « Les plus populaires » : bande horizontale à faire défiler (scroll-snap). */
+.pop-scroll{
+  display:flex;gap:22px;margin-top:18px;padding:4px 0 14px;
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+}
+.pop-scroll::-webkit-scrollbar{height:6px;}
+.pop-scroll::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
+.pop-scroll:focus-visible{outline:2px solid var(--brass);outline-offset:4px;}
+/* Même largeur que les cartes de « Nos rayons » (5 / 3 / 2 par ligne). */
+.pop-scroll > .pop-card{flex:0 0 calc((100% - 4 * 22px) / 5);scroll-snap-align:start;}
+.scroll-btns{display:flex;gap:8px;}
+.scroll-btn{
+  width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+  border:1.5px solid var(--green);border-radius:50%;background:transparent;color:var(--green);
+  transition:background-color .2s ease,color .2s ease,opacity .2s ease;
+}
+.scroll-btn:hover{background:var(--green);color:#F6F6F1;}
+.scroll-btn:disabled{opacity:.3;cursor:default;background:transparent;color:var(--green);}
+@media (max-width:980px){ .pop-scroll > .pop-card{flex-basis:calc((100% - 2 * 22px) / 3);} }
+@media (max-width:610px){
+  /* Téléphone : 2 cartes visibles, comme « Nos rayons » ; flèches gardées pour signaler la suite. */
+  .pop-scroll{gap:14px;scrollbar-width:none;}
+  .pop-scroll::-webkit-scrollbar{display:none;}
+  .pop-scroll > .pop-card{flex-basis:calc((100% - 14px) / 2);}
+  .scroll-btn{width:34px;height:34px;}
+}
+/* « Les plus populaires » : cartes mélangées (étiquette de catégorie) et cliquables vers leur rayon. */
+.kind{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--brass);margin:0 0 4px;}
+a.pop-card{display:block;color:inherit;text-decoration:none;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;}
+a.pop-card:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(20,14,8,.4);}
 .ingr{font-size:13.5px;color:var(--ink-soft);margin:5px 0 0;line-height:1.45;}
 .price{font-family:var(--font-ui);font-weight:700;font-size:17px;color:var(--brass);font-variant-numeric:tabular-nums;margin:10px 0 0;}
 .tag{
@@ -251,7 +341,7 @@ main > .section:last-child{padding-bottom:60px;}
 /* ---------- infos ---------- */
 .infos{background:var(--green);color:#EDEFE9;margin-top:60px;padding:54px 0;}
 .infos .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
-.infos h2{font-family:var(--font-display);font-weight:400;font-size:34px;margin:0 0 20px;}
+.infos h2{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:0 0 20px;}
 .infos h3{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin:22px 0 8px;color:var(--brass-light);}
 .infos h3:first-of-type{margin-top:0;}
 .infos p{margin:0;font-size:15.5px;}
@@ -274,7 +364,7 @@ main > .section:last-child{padding-bottom:60px;}
 .map{display:block;width:100%;height:auto;aspect-ratio:16/14;border:1px solid rgba(255,255,255,.18);background:var(--paper-2);}
 
 .foot{background:var(--green-dark);color:rgba(237,239,233,.72);font-size:13.5px;padding:10px 0;}
-.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:0px 24px;justify-content:space-between;}
 .foot a{color:inherit;text-decoration:none;}
 .foot a:hover{color:#F6F6F1;text-decoration:underline;text-underline-offset:3px;}
 
@@ -295,8 +385,11 @@ main > .section:last-child{padding-bottom:60px;}
 /* ---------- adaptatif ---------- */
 /* Petits portables / tablettes à l'horizontale : le logo à 36px + tout le menu
    ne tiennent pas sur une ligne entre 851 et ~910px. */
-@media (min-width:851px) and (max-width:920px){
-  .site-head nav{gap:6px 18px;}
+/* Petits portables (951–1120px) : logo + 6 liens + « Appeler » sur une seule ligne. */
+@media (min-width:951px) and (max-width:1120px){
+  .brand{font-size:30px;}
+  .site-head .wrap{gap:12px 20px;}
+  .site-head nav{gap:6px 16px;font-size:13px;letter-spacing:.08em;}
 }
 @media (max-width:980px){
   .grid,.rayons{grid-template-columns:repeat(3,minmax(0,1fr));}
@@ -305,22 +398,58 @@ main > .section:last-child{padding-bottom:60px;}
 }
 @media (max-width:950px){
   .infos .wrap{grid-template-columns:1fr;gap:30px;}
-  /* En-tête mobile : ligne 1 = logo + Appeler, ligne 2 = rayons sur une
-     seule ligne (défilement horizontal si l'écran est trop étroit). */
-  /* Reste collé en haut, mais se cache en défilant vers le bas et revient
-     dès qu'on remonte (classe posée par header.js). */
+  /* Téléphone & tablette : en-tête sur UNE ligne (logo · appel · ☰) et menu déroulant.
+     L'en-tête se cache en descendant et revient dès qu'on remonte (header.js) ;
+     le bouton d'appel flottant n'apparaît que pendant que l'en-tête est caché. */
+  .site-head{top:0;}
   .site-head.head-hidden{transform:translateY(-100%);}
+  html{scroll-padding-top:var(--head-h,0px);}
+  .finder{top:calc(var(--head-h,0px) + 10px);}
   .head-is-hidden .finder{top:10px;}
+  .site-head .btn-call{margin-left:auto;width:44px;height:44px;}
+  .site-head .btn-call .btn-icon{width:18px;height:18px;}
+  html:not(.head-is-hidden) .call-fab{opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;}
+  .call-fab{
+    position:fixed;z-index:40;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;
+    /* Verre vert, comme l'en-tête ; icône dorée. */
+    background:rgba(30,70,52,.82);color:var(--brass-light);
+    -webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);
+    border:1px solid rgba(246,246,241,.22);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 24px -6px rgba(20,14,8,.45),0 2px 6px rgba(20,14,8,.18);
+    transition:opacity .25s ease,transform .25s ease;
+  }
+  .call-fab:active{transform:scale(.94);}
+  .fab-icon{width:24px;height:24px;}
+  .fab-hide .call-fab{opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;}
+  /* Pendant la saisie dans la recherche, le bouton s'efface (clavier ouvert). */
+  body:has(#q:focus) .call-fab{opacity:0;pointer-events:none;}
+  /* De la place sous le pied de page pour que le bouton ne cache pas ses liens. */
+  .foot{padding-bottom:84px;}
   .finder{gap:10px;padding-right:12px;}
   #count{font-size:13px;}
-  .site-head .wrap{gap:12px 16px;padding-top:14px;padding-bottom:0;}
-  .brand{flex:0 1 auto;min-width:0; }
-  .site-head nav{
-    order:3;flex:0 0 100%;margin-left:0;flex-wrap:nowrap;justify-content:space-between;gap:18px;
-    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    border-top:1px solid rgba(246,246,241,.16);padding:6px 0 8px;
+  .site-head .wrap{gap:10px;padding-top:12px;padding-bottom:12px;flex-wrap:nowrap;}
+  .brand{flex:0 1 auto;min-width:0;}
+  .menu-toggle{display:inline-flex;}
+  /* Panneau déroulant (avec JavaScript) */
+  .js .site-head nav{
+    display:none;position:absolute;top:100%;left:0;right:0;margin:0;
+    flex-direction:column;align-items:stretch;gap:0;flex-wrap:nowrap;
+    padding:4px 20px 12px;background:var(--green);
+    border-top:1px solid rgba(246,246,241,.16);box-shadow:0 18px 30px -12px rgba(16,32,22,.45);
   }
-  .site-head nav::-webkit-scrollbar{display:none;}
+  .js .site-head.open nav{display:flex;}
+  .js .site-head nav a{padding:15px 2px;font-size:15px;letter-spacing:.1em;border-bottom:1px solid rgba(246,246,241,.12);}
+  .js .site-head nav a:last-child{border-bottom:none;}
+  .js .site-head nav a.on{color:var(--brass-light);border-bottom-color:rgba(246,246,241,.12);}
+  .js .site-head nav a:hover{color:var(--brass-light);}
+  /* Sans JavaScript : la liste reste visible sous le logo, comme avant. */
+  html:not(.js) .site-head .wrap{flex-wrap:wrap;padding-bottom:0;}
+  html:not(.js) .site-head nav{
+    order:3;flex:0 0 100%;margin-left:0;flex-wrap:nowrap;justify-content:space-between;gap:3px;
+    overflow-x:auto;border-top:1px solid rgba(246,246,241,.16);padding:6px 0 8px;
+  }
+  html:not(.js) .menu-toggle{display:none;}
   .hero-media{height:calc(380px + var(--head-h,0px));}
   .hero-panel{margin-top:-80px;}
   .hero-card{padding:30px 26px;}
@@ -332,12 +461,13 @@ main > .section:last-child{padding-bottom:60px;}
   .legal dl{grid-template-columns:1fr;gap:2px;}
   .legal dd{margin-bottom:10px;}
   .grid,.rayons{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .rayon:last-child:nth-child(odd){grid-column:1/-1;}
+  .rayon:last-child:nth-child(odd) img{aspect-ratio:16/7;}
   .product h3{font-size:14px;}
   .ingr{font-size:12.5px;}
   .topbar .wrap{flex-direction:column;gap:2px;}
   .brand{font-size:28px;}
   .brand small{font-size:9.5px;letter-spacing:.27em;}
-  .btn-call{padding:9px 14px;font-size:13px;letter-spacing:.09em;}
   .site-head nav{font-size:13px;letter-spacing:.07em;gap:14px;}
 }
 /* Très petits téléphones (iPhone SE 1re gén., petits Android) */
@@ -346,8 +476,7 @@ main > .section:last-child{padding-bottom:60px;}
   .site-head .wrap{gap:12px 10px;}
   .brand{font-size:24px;}
   .brand small{font-size:8.5px;letter-spacing:.25em;}
-  .btn-call{padding:8px 11px;font-size:12px;letter-spacing:.06em;}
-  .site-head nav{font-size:12px;letter-spacing:.03em;gap:9px;}
+  .site-head nav{font-size:12px;letter-spacing:0;gap:3px;}
   /* Barre de recherche resserrée (le texte reste à 16px : en dessous,
      l'iPhone zoome sur le champ quand on le touche). */
   .finder{gap:8px;padding:7px 10px 7px 7px;}
@@ -356,8 +485,36 @@ main > .section:last-child{padding-bottom:60px;}
   .hero h1{font-size:clamp(28px,6vw,54px);}
   .foot {font-size:10px;}
 }
+/* ---------- échelle typographique téléphone (≤ 610px) ----------
+   Une seule hiérarchie pour toutes les pages :
+   titre de page 30 · logo 26 · titre de section 24 · intro 16 · texte 15 ·
+   cartes / infos pratiques 14 · petit texte 13 · étiquettes 12 (capitales). */
+@media (max-width:610px){
+  /* titres (serif) */
+  .hero h1,.page-head h1{font-size:30px;line-height:1.1;}
+  .brand{font-size:26px;}
+  .brand small{font-size:9.5px;letter-spacing:.24em;}
+  .section-head h2,.infos h2,.menu-col-title{font-size:24px;}
+  /* intro et texte courant */
+  .page-head p,.hero .lede,.price{font-size:16px;}
+  .infos p,.hours li,.contact-links a,.promise p,.legal p,.legal dl{font-size:15px;}
+  /* cartes et infos pratiques */
+  .product h3,.rayon h3,.rayon p,.hero .addr,.open-status,.cta .btn{font-size:14px;}
+  /* petit texte */
+  .ingr,.cat-note{font-size:13px;}
+  /* étiquettes en capitales */
+  .kind,.site-head nav,.promise .promise-title,.infos h3,.sub-head,.legal h2,.back,.more,
+  .section-head .sub,#count,.foot{font-size:12px;}
+}
 /* Téléphones les plus étroits (320px) : boutons de couverture sur une ligne. */
 @media (max-width:350px){
+  /* En-tête sur une ligne à 320px : logo et ronds un peu plus petits. */
+  .brand{font-size:22px;}
+  .brand small{font-size:8px;letter-spacing:.16em;}
+  .site-head .btn-call,.menu-toggle{width:40px;height:40px;}
+  .site-head .wrap{gap:8px;}
+  .site-head nav{font-size:11px;letter-spacing:0;gap:2px;}
+  .site-head .wrap{padding-left:12px;padding-right:12px;}
   .hero-card{padding-left:20px;padding-right:20px;}
   .cta .btn{font-size:13px;letter-spacing:.05em;padding:12px 10px;gap:8px;white-space:nowrap;}
 }

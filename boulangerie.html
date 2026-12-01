@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pains et viennoiseries à Chevilly-Larue — Les Délices de Chevilly</title>
-<meta name="description" content="Baguettes tradition, pains de campagne, pains spéciaux et viennoiseries cuits sur place chaque jour à Chevilly-Larue (94), 14 rue du Poitou.">
+<title>Pains, viennoiseries et desserts à Chevilly-Larue — Les Délices de Chevilly</title>
+<meta name="description" content="Baguette, baguette tradition, pain et pain de campagne, croissants, pains au chocolat et desserts (flan, donut, beignets, muffin) à Chevilly-Larue (94), 14 rue du Poitou.">
 <!-- Référencement & partage. « DOMAINE-A-COMPLETER » = adresse définitive du site, à remplacer partout. -->
 <link rel="canonical" href="https://www.DOMAINE-A-COMPLETER.fr/boulangerie.html">
 <meta name="theme-color" content="#1E4634">
@@ -14,8 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Les Délices de Chevilly">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Pains et viennoiseries à Chevilly-Larue — Les Délices de Chevilly">
-<meta property="og:description" content="Baguettes tradition, pains de campagne, pains spéciaux et viennoiseries cuits sur place chaque jour à Chevilly-Larue (94), 14 rue du Poitou.">
+<meta property="og:title" content="Pains, viennoiseries et desserts à Chevilly-Larue — Les Délices de Chevilly">
+<meta property="og:description" content="Baguette, baguette tradition, pain et pain de campagne, croissants, pains au chocolat et desserts (flan, donut, beignets, muffin) à Chevilly-Larue (94), 14 rue du Poitou.">
 <meta property="og:url" content="https://www.DOMAINE-A-COMPLETER.fr/boulangerie.html">
 <meta property="og:image" content="https://www.DOMAINE-A-COMPLETER.fr/img/partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -37,14 +38,16 @@
       Les Délices de Chevilly
       <small>Boulangerie · Pizzeria · Snack</small>
     </a>
-    <nav aria-label="Rayons">
+    <nav id="menu" aria-label="Rayons">
       <a href="boulangerie.html" class="on">Boulangerie</a>
       <a href="pizzas.html">Pizzas</a>
-      <a href="paninis.html">Paninis</a>
+      <a href="sandwichs-chauds.html">Sandwichs</a>
       <a href="calzones.html">Calzones</a>
+      <a href="boissons.html" aria-label="Boissons et confiseries" title="Boissons &amp; confiseries">Boissons<span class="nav-plus" aria-hidden="true"> +</span></a>
       <a href="index.html#infos">Infos</a>
     </nav>
-    <a class="btn-call" href="tel:+33987062425"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg>Appeler</a>
+    <a class="btn-call" href="tel:+33987062425" aria-label="Appeler la boulangerie : 09 87 06 24 25" title="Appeler : 09 87 06 24 25"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><span class="menu-icon" aria-hidden="true"></span></button>
   </div>
 </header>
 
@@ -54,23 +57,40 @@
   <div class="wrap">
     <a class="back" href="index.html">← Accueil</a>
     <h1>Boulangerie</h1>
-    <p>Pains, viennoiseries et pâtisseries cuits sur place.</p>
+    <p>Pains, viennoiseries et desserts · dès 0,60 €</p>
   </div>
 </section>
 
 <section class="wrap section">
   <div class="finder">
     <label for="q">Chercher un produit ou un ingrédient</label>
-    <input id="q" type="search" placeholder="ex. baguette, figues…" autocomplete="off">
-    <p id="count">8 produits</p>
+    <input id="q" type="search" placeholder="ex. croissant, flan…" autocomplete="off">
+    <p id="count" aria-live="polite"></p>
   </div>
+    <h3 class="sub-head" id="pains">Pains</h3>
     <div class="grid">
+      <article class="product">
+        <img src="img/baguettes-rangee.jpg" alt="Photo — Baguette ordinaire" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Baguette</h3>
+          <p class="ingr">Cuite plusieurs fois dans la journée</p>
+          <p class="price">1,00 €</p>
+        </div>
+      </article>
       <article class="product">
         <img src="img/pain-baguette.jpg" alt="Photo — Baguette tradition" loading="lazy" width="800" height="600">
         <div class="product-body">
           <h3>Baguette tradition</h3>
           <p class="ingr">Farine de tradition française, levain, cuite sur place</p>
-          <p class="price">1,20 €</p>
+          <p class="price">1,30 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/pain-blanc.jpg" alt="Photo — Pain" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Pain</h3>
+          <p class="ingr">Cuit sur place chaque jour</p>
+          <p class="price">1,35 €</p>
         </div>
       </article>
       <article class="product">
@@ -78,55 +98,104 @@
         <div class="product-body">
           <h3>Pain de campagne</h3>
           <p class="ingr">Pâte au levain, mie dense, croûte épaisse</p>
-          <p class="price">2,40 €</p>
+          <p class="price">1,50 €</p>
+        </div>
+      </article>
+    </div>
+    <h3 class="sub-head" id="viennoiseries">Viennoiseries</h3>
+    <div class="grid">
+      <article class="product">
+        <img src="img/viennoiserie-croissant.svg" alt="Illustration : Croissant" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Croissant</h3>
+          <p class="price">1,20 €</p>
         </div>
       </article>
       <article class="product">
-        <img src="img/pain-figues.jpg" alt="Photo — Pain aux figues et abricots" loading="lazy" width="800" height="600">
+        <img src="img/viennoiserie-pain-au-chocolat.svg" alt="Illustration : Pain au chocolat" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Pain aux figues et abricots</h3>
-          <p class="ingr">Pâte au levain, figues et abricots secs</p>
-          <p class="price">1,70 €</p>
+          <h3>Pain au chocolat</h3>
+          <p class="price">1,30 €</p>
         </div>
       </article>
       <article class="product">
-        <img src="img/pain-pave.jpg" alt="Photo — Pavé littoral" loading="lazy" width="800" height="600">
+        <img src="img/viennoiserie-pain-aux-raisins.svg" alt="Illustration : Pain aux raisins" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Pavé littoral</h3>
-          <p class="ingr">Fermentation longue, mie alvéolée</p>
-          <p class="price">2,05 €</p>
+          <h3>Pain aux raisins</h3>
+          <p class="price">1,60 €</p>
         </div>
       </article>
       <article class="product">
-        <img src="img/pain-blanc.jpg" alt="Photo — Boule blanche" loading="lazy" width="800" height="600">
+        <img src="img/viennoiserie-chausson-aux-pommes.svg" alt="Illustration : Chausson aux pommes" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Boule blanche</h3>
-          <p class="ingr">Farine blanche, façonnée à la main</p>
-          <p class="price">2,20 €</p>
+          <h3>Chausson aux pommes</h3>
+          <p class="price">1,60 €</p>
         </div>
       </article>
       <article class="product">
-        <img src="img/pain-complet.jpg" alt="Photo — Pain complet" loading="lazy" width="800" height="600">
+        <img src="img/viennoiserie-torsade.svg" alt="Illustration : Torsade" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Pain complet</h3>
-          <p class="ingr">Farine complète et graines</p>
-          <p class="price">2,30 €</p>
+          <h3>Torsade</h3>
+          <p class="price">1,60 €</p>
         </div>
       </article>
       <article class="product">
-        <img src="img/baguettes-rangee.jpg" alt="Photo — Baguette ordinaire" loading="lazy" width="800" height="600">
+        <img src="img/viennoiserie-triangle-aux-amandes.svg" alt="Illustration : Triangle aux amandes" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Baguette ordinaire</h3>
-          <p class="ingr">Cuite plusieurs fois dans la journée</p>
-          <p class="price">0,95 €</p>
+          <h3>Triangle aux amandes</h3>
+          <p class="price">1,60 €</p>
         </div>
       </article>
       <article class="product">
-        <img src="img/pain-rack.jpg" alt="Photo — Pains spéciaux du jour" loading="lazy" width="800" height="600">
+        <img src="img/viennoiserie-croissant-aux-amandes.svg" alt="Illustration : Croissant aux amandes" loading="lazy" width="800" height="600">
         <div class="product-body">
-          <h3>Pains spéciaux du jour</h3>
-          <p class="ingr">Sélection variable, voir en boutique</p>
-          <p class="price">Prix en boutique</p>
+          <h3>Croissant aux amandes</h3>
+          <p class="price">2,20 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/viennoiserie-pain-au-chocolat-aux-amandes.svg" alt="Illustration : Pain au chocolat aux amandes" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Pain au chocolat aux amandes</h3>
+          <p class="price">2,20 €</p>
+        </div>
+      </article>
+    </div>
+    <h3 class="sub-head" id="desserts">Desserts</h3>
+    <div class="grid">
+      <article class="product">
+        <img src="img/dessert-donut.svg" alt="Illustration : Donut" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Donut</h3>
+          <p class="price">1,70 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/dessert-petit-beignet.svg" alt="Illustration : Petit beignet" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Petit beignet</h3>
+          <p class="price">0,60 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/dessert-long-beignet.svg" alt="Illustration : Long beignet" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Long beignet</h3>
+          <p class="price">2,50 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/dessert-flan.svg" alt="Illustration : Flan" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Flan</h3>
+          <p class="price">2,50 €</p>
+        </div>
+      </article>
+      <article class="product">
+        <img src="img/dessert-muffin.svg" alt="Illustration : Muffin" loading="lazy" width="800" height="600">
+        <div class="product-body">
+          <h3>Muffin</h3>
+          <p class="price">2,50 €</p>
         </div>
       </article>
     </div>
@@ -137,6 +206,8 @@
 </main>
 <script src="filtre.js" defer></script>
 
+<!-- Bouton d'appel flottant (téléphones uniquement, voir style.css / header.js) -->
+<a class="call-fab" href="tel:+33987062425" aria-label="Appeler la boulangerie : 09 87 06 24 25"><svg class="fab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg></a>
 <footer class="foot">
   <div class="wrap">
     <span>© 2026 Les Délices de Chevilly · Développé par <a href="LINKEDIN-A-COMPLETER" target="_blank" rel="noopener noreferrer">Abdullah</a></span>
@@ -144,5 +215,6 @@
   </div>
 </footer>
 <script src="header.js" defer></script>
+<script src="menu.js" defer></script>
 </body>
 </html>
