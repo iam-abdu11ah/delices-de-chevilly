@@ -1,0 +1,336 @@
+/* Les Délices de Chevilly — charte « devanture » : vert bouteille, laiton, papier.
+   Titres en serif d'enseigne, noms de produits en capitales étroites. */
+:root{
+  color-scheme: light;
+  --paper:#F4F3EE;
+  --paper-2:#EAE8E0;
+  --card:#FFFFFF;
+  --ink:#16201A;
+  --ink-soft:#5A635C;
+  --green:#1E4634;
+  --green-dark:#14301F;
+  --green-deep:#16241B;
+  --brass:#8A5E1F;
+  --brass-light:#E7C98B;
+  --line:#D9D6CB;
+  --font-display:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-ui:"Archivo Narrow", "Arial Narrow", Helvetica, Arial, sans-serif;
+  --font-body:system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--font-body);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--green);}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px;}
+
+.skip{
+  position:absolute;left:-9999px;top:0;background:var(--green);color:#fff;
+  padding:12px 18px;z-index:50;
+}
+.skip:focus{left:0;}
+
+/* ---------- barre utile ---------- */
+.topbar{background:var(--green-dark);color:#EDEFE9;font-family:var(--font-ui);font-size:14px;letter-spacing:.03em;}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:center;padding-top:9px;padding-bottom:9px;}
+
+/* ---------- en-tête ---------- */
+/* En-tête vert : plein (couleur de marque) tant que la page est tout en haut,
+   puis verre dès qu'on fait défiler (classe .is-scrolled posée par header.js).
+   Sur l'accueil, il est en verre dès le départ : la photo de couverture passe
+   dessous. 80 % d'opacité garde le texte blanc lisible (contraste > 5:1). */
+.site-head{
+  color:#F6F6F1;position:sticky;top:0;z-index:30;
+  background:var(--green);
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
+  border-bottom:1px solid rgba(246,246,241,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .3s ease,background-color .35s ease;
+}
+.site-head.is-scrolled,
+body:has(.hero) .site-head{background:rgba(30,70,52,.8);}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .site-head{background:var(--green);}
+}
+/* Le haut de la page remonte sous l'en-tête (hauteur mesurée par header.js ;
+   sans JavaScript, --head-h vaut 0 et rien ne bouge). */
+html{scroll-padding-top:var(--head-h,0px);}
+main{margin-top:calc(-1 * var(--head-h,0px));}
+.site-head .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px;}
+.brand{font-family:var(--font-display);font-size:30px;line-height:1.1;color:#F6F6F1;text-decoration:none;}
+.brand small{display:block;font-family:var(--font-ui);font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.72;margin-top:4px;}
+.site-head nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin-left:auto;font-family:var(--font-ui);font-size:14px;text-transform:uppercase;letter-spacing:.11em;}
+.site-head nav a{color:#F6F6F1;text-decoration:none;padding:5px 0;border-bottom:2px solid transparent;white-space:nowrap;}
+.site-head nav a:hover{border-bottom-color:var(--brass-light);}
+.site-head nav a.on{border-bottom-color:var(--brass-light);}
+/* Bouton hors du <nav> : sur mobile il reste à côté du logo, les rayons passent dessous. */
+.btn-call{
+  background:var(--brass-light);color:var(--green);padding:10px 20px;white-space:nowrap;
+  font-family:var(--font-ui);font-size:14px;text-transform:uppercase;letter-spacing:.11em;text-decoration:none;
+}
+.btn-call:hover{background:#F0D9A5;}
+
+/* ---------- héros : photo pleine largeur, texte sur bloc opaque ----------
+   Le texte n'est jamais posé sur l'image : son contraste ne dépend donc
+   pas de la photo choisie, claire ou sombre. */
+.hero{position:relative;padding-bottom:48px;border-bottom:1px solid var(--line);}
+/* Hauteur liée à l'écran : la photo garde ses 560px sur les grands écrans,
+   mais se raccourcit sur un portable pour que les boutons « Appeler » et
+   « Itinéraire » restent visibles sans défiler. 340px ≈ en-tête + carte
+   - chevauchement. svh = hauteur visible réelle (barres du navigateur exclues). */
+.hero-media{width:100%;height:calc(clamp(320px,calc(100vh - 340px),560px) + var(--head-h,0px));height:calc(clamp(320px,calc(100svh - 340px),560px) + var(--head-h,0px));object-fit:cover;background:var(--paper-2);}
+.hero-panel{position:relative;margin-top:-132px;}
+/* Carte en verre dépoli « liquid glass » : fond translucide flouté, clair
+   (et non sombre) pour garder le texte foncé parfaitement lisible. */
+.hero-card{
+  padding:36px 44px;max-width:720px;
+  background:linear-gradient(135deg,rgba(255,255,255,.58) 0%,rgba(246,246,241,.42) 100%);
+  -webkit-backdrop-filter:blur(7px) saturate(2.0);backdrop-filter:blur(7px) saturate(2.0);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25),
+             0 18px 40px -12px rgba(20,14,8,.28);
+  border-radius:4px;
+}
+/* Navigateurs sans backdrop-filter : on revient à la carte opaque. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .hero-card{background:var(--paper);}
+}
+.hero h1{margin:0 0 14px;font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.06;text-wrap:balance;}
+.hero .lede{margin:0 0 12px;font-size:17px;line-height:1.55;color:var(--ink-soft);max-width:46ch;}
+.hero .addr{margin:0 0 22px;font-family:var(--font-ui);font-size:15px;letter-spacing:.05em;}
+/* Icône repère devant l'adresse */
+.hero .addr{display:flex;align-items:center;gap:8px;}
+.addr-icon{width:18px;height:18px;flex:none;color:var(--green);}
+/* Statut ouvert / fermé (ouverture.js) : vert, orange (ferme bientôt), rouge. */
+.open-status{display:flex;align-items:center;gap:8px;margin:-12px 0 22px;font-family:var(--font-ui);font-size:15px;letter-spacing:.04em;}
+.open-status[hidden]{display:none;}
+.open-status .dot{width:10px;height:10px;border-radius:50%;flex:none;margin:0 4px;}
+.open-status .when{color:var(--ink-soft);}
+.is-open .dot{background:#2F9E5A;animation:pulse-open 2s ease-out infinite;}
+.is-open b{color:#1F7A45;}
+.is-soon .dot{background:#D9822B;}
+.is-soon b{color:#9A5A12;}
+.is-closed .dot{background:#D14B3D;}
+.is-closed b{color:#B23A2E;}
+@keyframes pulse-open{
+  0%{box-shadow:0 0 0 0 rgba(47,158,90,.55);}
+  70%{box-shadow:0 0 0 8px rgba(47,158,90,0);}
+  100%{box-shadow:0 0 0 0 rgba(47,158,90,0);}
+}
+.cta{display:flex;flex-wrap:wrap;gap:12px;}
+
+.btn{
+  font-family:var(--font-ui);font-size:15px;letter-spacing:.09em;text-transform:uppercase;
+  text-decoration:none;padding:14px 24px;display:inline-block;border:1.5px solid transparent;
+  transition:background-color .25s ease,color .25s ease;
+}
+.btn-light{background:#F6F6F1;color:var(--green);border-color:#F6F6F1;}
+.btn-light:hover{background:#fff;}
+.btn-outline-light{color:#F6F6F1;border-color:rgba(246,246,241,.6);}
+.btn-outline-light:hover{background:rgba(246,246,241,.14);}
+.btn-solid{background:var(--green);color:#F6F6F1;border-color:var(--green);}
+.btn-solid:hover{background:var(--green-dark);border-color:var(--green-dark);}
+.btn-outline{color:var(--green);border-color:var(--green);}
+.btn-outline:hover{background:var(--paper-2);}
+
+/* ---------- bandeau chiffres ---------- */
+.figures{background:var(--green);color:#F6F6F1;}
+.figures .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.figures div{padding:26px 24px;border-right:1px solid rgba(246,246,241,.16);}
+.figures div:last-child{border-right:none;}
+.figures b{display:block;font-family:var(--font-display);font-weight:400;font-size:34px;line-height:1;}
+.figures span{display:block;font-family:var(--font-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,246,241,.72);margin-top:6px;}
+
+/* ---------- sections ---------- */
+.section{padding-top:52px;}
+/* Dernière section des pages rayons : de l air avant le pied de page. */
+main > .section:last-child{padding-bottom:60px;}
+.section-head{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--green);padding-bottom:10px;}
+.section-head h2{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3.4vw,34px);margin:0;line-height:1.1;}
+.section-head .sub{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.13em;font-size:12px;color:var(--ink-soft);}
+.more{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;color:var(--brass);text-decoration:none;}
+.sub-head{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.15em;font-size:13px;color:var(--brass);margin:30px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line);}
+.cat-note{font-size:14.5px;color:var(--ink-soft);margin:16px 0 0;}
+.warn{
+  font-size:14.5px;color:var(--ink);background:var(--paper-2);
+  border-left:3px solid var(--brass);padding:14px 18px;margin:0 0 18px;
+}
+
+/* ---------- rayons ---------- */
+.rayons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:22px;}
+.rayon{
+  background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);
+  display:flex;flex-direction:column;overflow:hidden;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.rayon:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(22,32,26,.14);}
+.rayon img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line);}
+.rayon-body{padding:15px 16px 18px;}
+.rayon h3{font-family:var(--font-ui);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:16px;margin:0;}
+.rayon p{font-size:14px;color:var(--ink-soft);margin:4px 0 0;}
+.rayon .more{display:inline-block;margin-top:12px;}
+
+/* ---------- produits ---------- */
+/* align-items:start : chaque carte prend la hauteur de son propre contenu,
+   une recette à rallonge n'étire plus les trois autres cartes du rang. */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:18px;align-items:start;}
+.product{background:var(--card);border:1px solid var(--line);overflow:hidden;}
+.product img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line);background:var(--paper-2);}
+/* Contenu tassé en haut, comme sur la maquette : pas de flex:1 qui étire
+   le texte et repousse le prix vers le bas de la plus haute carte du rang. */
+.product-body{padding:14px 15px 16px;}
+.product h3{font-family:var(--font-ui);font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:15px;margin:0;line-height:1.25;}
+.ingr{font-size:13.5px;color:var(--ink-soft);margin:5px 0 0;line-height:1.45;}
+.price{font-family:var(--font-ui);font-weight:700;font-size:17px;color:var(--brass);font-variant-numeric:tabular-nums;margin:10px 0 0;}
+.tag{
+  display:inline-block;margin:8px 0 0;font-family:var(--font-ui);text-transform:uppercase;
+  letter-spacing:.1em;font-size:10.5px;padding:3px 7px;border:1px solid var(--line);color:var(--ink-soft);
+}
+
+/* ---------- page de rayon ---------- */
+/* En-tête de rayon clair : plus de bandeau vert sous l'en-tête. Le titre se
+   ferme par le même filet vert que « Nos rayons » sur l'accueil. */
+.page-head{color:var(--ink);padding:calc(30px + var(--head-h,0px)) 0 0;}
+.page-head .wrap::after{content:"";display:block;border-bottom:2px solid var(--green);margin-top:20px;}
+.page-head h1{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,5vw,46px);margin:10px 0 6px;line-height:1.05;color:var(--green);}
+.page-head p{margin:0;font-size:17px;color:var(--ink-soft);}
+.page-head .back{color:var(--brass);}
+.page-head + .section{padding-top:24px;}
+.back{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;color:var(--brass-light);text-decoration:none;}
+
+/* Barre de recherche en verre : flotte sous l'en-tête pendant qu'on fait
+   défiler les produits (même section que les grilles, donc collée jusqu'au
+   bout de la liste). Sur mobile, quand l'en-tête se cache, elle remonte. */
+.finder{
+  position:sticky;top:calc(var(--head-h,0px) + 10px);z-index:20;
+  margin:26px 0 0;display:flex;align-items:center;gap:14px;padding:9px 16px 9px 9px;
+  background:linear-gradient(135deg,rgba(255,255,255,.62) 0%,rgba(246,246,241,.48) 100%);
+  -webkit-backdrop-filter:blur(7px) saturate(2.0);backdrop-filter:blur(7px) saturate(2.0);
+  border:1px solid rgba(255,255,255,.75);border-radius:6px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 10px 28px -14px rgba(20,14,8,.35);
+  transition:top .3s ease;
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .finder{background:rgba(244,243,238,.97);}
+}
+/* Libellé gardé pour les lecteurs d'écran ; l'icône loupe le remplace à l'écran. */
+.finder label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.finder input{
+  flex:1 1 auto;min-width:0;max-width:440px;
+  font-family:var(--font-body);font-size:16px;padding:10px 14px 10px 40px;
+  border:1.5px solid var(--line);border-radius:4px;color:var(--ink);
+  background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%235A635C' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 13px center;
+}
+.finder input:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px rgba(30,70,52,.15);}
+#count{font-family:var(--font-ui);font-size:14px;letter-spacing:.04em;color:var(--ink-soft);margin:0;white-space:nowrap;}
+.empty{display:none;padding:28px 0;color:var(--ink-soft);}
+.is-hidden{display:none!important;}
+
+/* ---------- infos ---------- */
+.infos{background:var(--green);color:#EDEFE9;margin-top:60px;padding:54px 0;}
+.infos .wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
+.infos h2{font-family:var(--font-display);font-weight:400;font-size:34px;margin:0 0 20px;}
+.infos h3{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin:22px 0 8px;color:var(--brass-light);}
+.infos h3:first-of-type{margin-top:0;}
+.infos p{margin:0;font-size:15.5px;}
+.infos a{color:#EDEFE9;}
+.hours{list-style:none;margin:0;padding:0;max-width:360px;}
+.hours li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:15px;}
+.hours li b{font-weight:500;font-variant-numeric:tabular-nums;}
+.infos-grid{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:4px;}
+.infos .btn-light{margin-top:24px;}
+.note{margin-top:22px!important;font-size:13px!important;color:rgba(237,239,233,.62)!important;}
+
+.ph{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:rgba(255,255,255,.55);
+}
+.ph svg{width:28px;height:28px;}
+.ph span{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.14em;font-size:11px;}
+.ph-map{aspect-ratio:16/13;}
+.map{display:block;width:100%;height:auto;aspect-ratio:16/14;border:1px solid rgba(255,255,255,.18);background:var(--paper-2);}
+
+.foot{background:var(--green-dark);color:rgba(237,239,233,.72);font-size:13.5px;padding:10px 0;}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;}
+.foot a{color:inherit;text-decoration:none;}
+.foot a:hover{color:#F6F6F1;text-decoration:underline;text-underline-offset:3px;}
+
+/* ---------- page Mentions légales ---------- */
+.legal > *{max-width:820px;}
+.legal h2{font-family:var(--font-ui);text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:600;color:var(--brass);margin:38px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line);}
+.legal h2:first-child{margin-top:0;}
+.legal p{margin:0 0 12px;line-height:1.6;}
+.legal dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin:0;line-height:1.5;}
+.legal dt{color:var(--ink-soft);}
+.legal dd{margin:0;}
+/* Champs à remplir avant la mise en ligne : bien visibles exprès. */
+.todo{background:#FBEFD0;color:#7A4E12;padding:1px 6px;border-radius:3px;}
+
+/* Bloc Contact de la section Infos : téléphone et e-mail l'un sous l'autre. */
+.contact-links a{display:table;padding:3px 0;font-size:16px;text-underline-offset:3px;}
+
+/* ---------- adaptatif ---------- */
+@media (max-width:980px){
+  .grid,.rayons{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .figures .wrap{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .figures div:nth-child(2){border-right:none;}
+}
+@media (max-width:850px){
+  .infos .wrap{grid-template-columns:1fr;gap:30px;}
+  /* En-tête mobile : ligne 1 = logo + Appeler, ligne 2 = rayons sur une
+     seule ligne (défilement horizontal si l'écran est trop étroit). */
+  /* Reste collé en haut, mais se cache en défilant vers le bas et revient
+     dès qu'on remonte (classe posée par header.js). */
+  .site-head.head-hidden{transform:translateY(-100%);}
+  .head-is-hidden .finder{top:10px;}
+  .finder{gap:10px;padding-right:12px;}
+  #count{font-size:13px;}
+  .site-head .wrap{gap:12px 16px;padding-top:14px;padding-bottom:0;}
+  .brand{flex:1 1 auto;min-width:0;}
+  .site-head nav{
+    order:3;flex:0 0 100%;margin-left:0;flex-wrap:nowrap;justify-content:space-between;gap:18px;
+    overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    border-top:1px solid rgba(246,246,241,.16);padding:6px 0 8px;
+  }
+  .site-head nav::-webkit-scrollbar{display:none;}
+  .hero-media{height:calc(380px + var(--head-h,0px));}
+  .hero-panel{margin-top:-80px;}
+  .hero-card{padding:30px 26px;}
+}
+@media (max-width:580px){
+  .legal dl{grid-template-columns:1fr;gap:2px;}
+  .legal dd{margin-bottom:10px;}
+  .grid,.rayons{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+  .product h3{font-size:14px;}
+  .ingr{font-size:12.5px;}
+  .topbar .wrap{flex-direction:column;gap:2px;}
+  .brand{font-size:24px;}
+  .brand small{font-size:9.5px;letter-spacing:.16em;}
+  .btn-call{padding:9px 14px;font-size:13px;letter-spacing:.09em;}
+  .site-head nav{font-size:13px;letter-spacing:.07em;gap:14px;}
+}
+/* Très petits téléphones (iPhone SE 1re gén., petits Android) */
+@media (max-width:430px){
+  .wrap{padding-left:16px;padding-right:16px;}
+  .site-head .wrap{gap:12px 10px;}
+  .brand{font-size:21px;}
+  .brand small{font-size:8.5px;letter-spacing:.12em;}
+  .btn-call{padding:8px 11px;font-size:12px;letter-spacing:.06em;}
+  .site-head nav{font-size:12px;letter-spacing:.03em;gap:9px;}
+  /* Barre de recherche resserrée (le texte reste à 16px : en dessous,
+     l'iPhone zoome sur le champ quand on le touche). */
+  .finder{gap:8px;padding:7px 10px 7px 7px;}
+  .finder input{padding:9px 8px 9px 34px;background-position:11px center;}
+  #count{font-size:12px;letter-spacing:.02em;}
+  .hero h1{font-size:clamp(28px,6vw,54px);}
+  .foot {font-size:10px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none!important;animation:none!important;}
+}

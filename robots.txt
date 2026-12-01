@@ -1,0 +1,5 @@
+# Tous les robots peuvent explorer tout le site.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.DOMAINE-A-COMPLETER.fr/sitemap.xml
