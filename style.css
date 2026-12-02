@@ -374,6 +374,11 @@ a.pop-card:hover{border-color:var(--green);transform:translateY(-2px);box-shadow
 .ph-map{aspect-ratio:16/13;}
 .map{display:block;width:100%;height:auto;aspect-ratio:16/14;border:1px solid rgba(255,255,255,.18);background:var(--paper-2);}
 
+/* Pied de page toujours en bas de l'écran : la page fait au moins la hauteur de la
+   fenêtre et le pied de page est poussé vers le bas quand il y a peu de contenu
+   (calzones, mentions légales…). Sur les pages longues, il vient après le contenu. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;}
+.foot{margin-top:auto;}
 .foot{background:var(--green-dark);color:rgba(237,239,233,.72);font-size:13.5px;padding:10px 0;}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:0px 24px;justify-content:space-between;}
 .foot a{color:inherit;text-decoration:none;}
