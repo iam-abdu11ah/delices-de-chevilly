@@ -15,7 +15,7 @@ or https://delices-de-chevilly.netlify.app/
 | `index.html` | Home: cover, departments, popular items, opening hours, map, contact |
 | `boulangerie.html`, `pizzas.html`, `calzones.html` | Product lists with search |
 | `boissons.html` | Drinks & sweets: list rows (photo · name · price) |
-| `sandwichs-chauds.html` | Hot sandwiches: every pizza recipe in a half baguette, same price, + Tenders |
+| `sandwichs-chauds.html` | Sandwiches: cold crudités sandwiches (from 3.50 €) + every pizza recipe in a hot half baguette, same price, + Tenders |
 | `mentions-legales.html` | Legal notice (LCEN) and personal data |
 
 ## Scripts

@@ -41,9 +41,9 @@
       }
     });
 
-    // Page Boissons : masquer une colonne entière (Boissons / Confiseries) si elle est vide.
-    Array.prototype.forEach.call(document.querySelectorAll('.menu-col'), function (col) {
-      col.classList.toggle('is-hidden', !col.querySelector('.menu-item:not(.is-hidden)'));
+    // Masquer une colonne ou un groupe entier (Boissons / Confiseries, Sandwichs crudités / chauds) s'il est vide.
+    Array.prototype.forEach.call(document.querySelectorAll('.menu-col, .cat-group'), function (col) {
+      col.classList.toggle('is-hidden', !col.querySelector('.product:not(.is-hidden), .menu-item:not(.is-hidden)'));
     });
 
     empty.style.display = shown === 0 ? 'block' : 'none';
